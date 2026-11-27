@@ -1,122 +1,1053 @@
 <!doctype html>
-<html lang="{{htmlLang}}">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{pageTitle}}</title><meta name="description" content="{{description}}">
-<meta name="theme-color" content="#0a0b09"><meta name="color-scheme" content="dark light">
-<meta name="author" content="Andrew Wang"><meta name="robots" content="index,follow">
-<link rel="canonical" href="{{canonical}}"><link rel="alternate" hreflang="en" href="https://andrew05060414.github.io/"><link rel="alternate" hreflang="zh-CN" href="https://andrew05060414.github.io/zh/"><link rel="alternate" hreflang="x-default" href="https://andrew05060414.github.io/">
-<meta property="og:type" content="website"><meta property="og:title" content="{{pageTitle}}"><meta property="og:description" content="{{description}}"><meta property="og:url" content="{{canonical}}"><meta property="og:image" content="https://andrew05060414.github.io/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Andrew Wang — AI infrastructure and LLM systems, Carnegie Mellon University"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v={{assetVersion}}"><script src="/assets/site.js?v={{assetVersion}}" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-k="pageTitle">Andrew Wang · 王施元 — Systems &amp; AI Infrastructure</title>
+<meta name="theme-color" content="#0a0b09">
+<meta name="color-scheme" content="dark light">
+<meta name="author" content="Andrew Wang">
+<meta name="robots" content="index,follow">
+<meta name="description" content="__META_DESCRIPTION__">
+<link rel="canonical" href="__CANONICAL_URL__">
+<link rel="alternate" hreflang="en" href="https://andrew05060414.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://andrew05060414.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://andrew05060414.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__PAGE_TITLE__">
+<meta property="og:description" content="__META_DESCRIPTION__">
+<meta property="og:url" content="__CANONICAL_URL__">
+<meta property="og:image" content="https://andrew05060414.github.io/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Andrew Wang — AI infrastructure and LLM systems, Carnegie Mellon University">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/assets/jetbrains-mono-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'VT323';
+    src: url('/assets/vt323-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #0a0b09;
+    --panel: #10130e;
+    --panel-2: #141812;
+    --ink: #e6e9dd;
+    --soft: #9aa292;
+    --line: #262b22;
+    --rule: #4d5847;
+    --off: #191d16;
+    --green: #7ee08f;
+    --amber: #f0b44c;
+    --glow: rgba(230, 233, 221, .42);
+    --mono: 'JetBrains Mono', 'Noto Sans SC', ui-monospace, monospace;
+    --disp: 'VT323', ui-monospace, monospace;
+    --cjk: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .aw.pal-paper {
+    --bg: #eae7df;
+    --panel: #e2ddd1;
+    --panel-2: #dbd5c6;
+    --ink: #17160f;
+    --soft: #4a473d;
+    --line: #c7c1b0;
+    --rule: #17160f;
+    --off: transparent;
+    --green: #2a5c3e;
+    --amber: #8a5a06;
+    --glow: transparent;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: #0a0b09; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; }
+  ::selection { background: var(--green); color: #0a0b09; }
+  a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:hover { color: var(--soft); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip-link {
+    position: fixed; left: 16px; top: 12px; transform: translateY(-220%); z-index: 100;
+    padding: 10px 16px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 13px;
+  }
+  .skip-link:focus { transform: none; }
+
+  .aw {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.68;
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: hidden;
+    scrollbar-color: var(--rule) var(--bg);
+  }
+  .aw::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.02) 0 1px, transparent 1px 3px);
+  }
+  .aw.pal-paper::after {
+    background: radial-gradient(circle, rgba(23,22,15,.045) .65px, transparent .65px);
+    background-size: 4px 4px;
+  }
+  html[lang="zh-CN"] .aw { line-height: 1.82; }
+
+  /* ── top bar ── */
+  .top {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; gap: 18px;
+    padding-left: 24px; min-height: 48px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft);
+  }
+  html[lang="zh-CN"] .top { letter-spacing: .04em; }
+  .brand { color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .mid { flex: 1; display: flex; gap: 20px; align-items: center; min-width: 0; }
+  .dot {
+    display: inline-block; width: 7px; height: 7px; background: var(--green);
+    margin-right: 8px; vertical-align: 1px; animation: blink 1.8s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: .2; } }
+  .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .controls { display: flex; align-self: stretch; margin-left: auto; }
+  .theme-toggle {
+    background: transparent; border: 0; border-left: 1px solid var(--rule);
+    font-size: 12px; padding: 0 16px; min-height: 48px; white-space: nowrap; color: var(--soft);
+  }
+  .theme-toggle:hover { background: var(--panel); color: var(--ink); }
+  .lgs { display: flex; align-self: stretch; }
+  .lg {
+    min-width: 50px; min-height: 48px; background: transparent; border: 0;
+    border-left: 1px solid var(--rule); font-size: 12px; letter-spacing: .06em; color: var(--soft);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .lg:hover { background: var(--panel); color: var(--ink); }
+  .lg[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  /* ── hero stage ── */
+  .wrap { max-width: 1320px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 48px); }
+  .stage {
+    padding-block: clamp(28px, 4.5dvh, 52px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 440px);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+  .kick {
+    display: flex; flex-wrap: wrap; gap: 6px 18px;
+    font-size: 12.5px; color: var(--soft); margin-bottom: 18px;
+  }
+  .kick b { color: var(--amber); font-weight: 700; letter-spacing: .08em; }
+  .h1 { margin: 0; font-weight: 400; }
+  .led-wrap { max-width: 680px; }
+  .led-wrap svg { display: block; width: 100%; height: auto; }
+  .pal-crt .led-wrap svg { filter: drop-shadow(0 0 6px rgba(230, 233, 221, .2)); }
+  .identity-row {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px;
+    margin-top: 22px;
+  }
+  .cn {
+    font-family: var(--cjk); font-weight: 700; font-size: 15px;
+    letter-spacing: .24em; color: var(--ink);
+  }
+  .id-meta { font-size: 13px; color: var(--soft); }
+  .statement {
+    margin: 12px 0 0; max-width: 36em;
+    font-size: clamp(18px, 1.9vw, 23px); line-height: 1.48; font-weight: 500;
+    text-wrap: balance;
+  }
+  html[lang="zh-CN"] .statement { font-family: var(--cjk); line-height: 1.7; font-size: clamp(18px, 1.8vw, 22px); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-size: 12px; letter-spacing: .05em; padding: 4px 10px;
+    border: 1px solid var(--rule); color: var(--ink);
+  }
+  .chip.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .quick a {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px;
+    border: 1px solid var(--rule); text-decoration: none; font-size: 12.5px;
+  }
+  .quick a:hover { background: var(--panel); color: var(--ink); }
+  .motto {
+    margin-top: 16px; font-size: 11.5px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--soft);
+  }
+  html[lang="zh-CN"] .motto { letter-spacing: .06em; }
+
+  /* ── right panel: 665 PR classification grid ── */
+  .fpanel { border: 1px solid var(--rule); background: var(--panel); }
+  .fh {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 9px 14px; border-bottom: 1px solid var(--rule);
+    font-size: 11px; letter-spacing: .11em; text-transform: uppercase; color: var(--soft);
+  }
+  .fbody { padding: 14px 16px; }
+  .field {
+    display: grid; grid-template-columns: repeat(35, minmax(0, 1fr)); gap: 3px;
+  }
+  .f { aspect-ratio: 1; cursor: crosshair; transition: transform .08s; }
+  .f:hover { transform: scale(1.45); z-index: 2; }
+  .k-green { background: var(--green); }
+  .k-hollow { background: color-mix(in srgb, var(--green) 58%, transparent); }
+  .k-ring { box-shadow: inset 0 0 0 1.6px var(--green); }
+  .k-amber { background: var(--amber); }
+  .fl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+  .fl div { font-size: 11px; color: var(--soft); line-height: 1.3; overflow-wrap: anywhere; }
+  .fl b { display: block; font-family: var(--disp); font-size: 24px; font-weight: 400; color: var(--ink); line-height: 1; }
+  .sw { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: 0; }
+  .cap { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 11px; color: var(--soft); }
+  .snapshot-note { font-size: 11.5px; color: var(--soft); line-height: 1.5; margin: 10px 0 0; }
+  .feed {
+    border-top: 1px solid var(--line); padding: 9px 14px; font-size: 12px;
+    min-height: 40px; display: flex; align-items: center; gap: 8px; color: var(--ink);
+  }
+  .cur { display: inline-block; width: 7px; height: 13px; background: var(--ink); animation: blink 1s steps(1) infinite; }
+
+  /* ── telemetry strip ── */
+  .tele {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--rule); border-bottom: 0; background: var(--panel);
+  }
+  .tele > div { padding: 14px 20px; border-left: 1px solid var(--line); }
+  .tele > div:first-child { border-left: 0; }
+  .tele .tn { font-family: var(--disp); font-size: 40px; line-height: .95; color: var(--ink); }
+  .tele .tn.hold { color: var(--amber); }
+  .tele .tl { font-size: 12px; color: var(--soft); margin-top: 4px; }
+
+  /* ── 5-key console dock ── */
+  .dock-wrap { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--bg); }
+  .dock { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .key {
+    min-height: 86px; text-align: left; padding: 12px 18px;
+    border-left: 1px solid var(--line); text-decoration: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .key:first-child { border-left: 0; }
+  .key:hover { background: var(--panel); color: var(--ink); }
+  .key:hover .kn { color: var(--amber); }
+  .kn { font-family: var(--disp); font-size: 28px; line-height: 1; color: var(--soft); transition: color .15s; }
+  .kl { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-top: 6px; display: block; }
+  html[lang="zh-CN"] .kl { letter-spacing: .04em; }
+  .ks { font-size: 11px; color: var(--soft); display: block; }
+
+  /* ── open file sections in page flow (About -> Work -> Journey -> OSS -> Contact) ── */
+  .sections { padding-block: clamp(32px, 5vw, 56px); display: grid; gap: clamp(36px, 5vw, 56px); }
+  .win { border: 1px solid var(--rule); background: var(--bg); scroll-margin-top: 64px; }
+  .wh {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 20px; border-bottom: 1px solid var(--rule); background: var(--panel);
+    font-size: 12px; letter-spacing: .08em; color: var(--soft); text-transform: uppercase;
+  }
+  .wb { padding: clamp(22px, 3vw, 36px); }
+  .wt { font-family: var(--disp); font-size: 54px; line-height: .95; margin: 0; font-weight: 400; }
+  html[lang="zh-CN"] .wt { font-family: var(--cjk); font-size: 32px; font-weight: 700; line-height: 1.25; }
+  .wl { color: var(--soft); margin: 10px 0 0; max-width: 66ch; font-size: 14.5px; }
+
+  /* ── 01 About ── */
+  .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 44px); margin-top: 24px; align-items: start; }
+  .prose p { margin: 0 0 14px; font-size: 15px; }
+  .prose p:last-child { margin-bottom: 0; }
+  .rec { border: 1px solid var(--rule); background: var(--panel); }
+  .rr { padding: 12px 16px; border-top: 1px solid var(--line); }
+  .rr:first-child { border-top: 0; }
+  .rk { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  .rv { font-size: 14px; font-weight: 500; line-height: 1.5; margin-top: 3px; }
+  .rd { font-size: 12.5px; color: var(--soft); line-height: 1.55; margin-top: 2px; }
+  .role-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .role-chip { border: 1px solid var(--rule); padding: 2px 8px; font-size: 12px; }
+  .jobs-hd { margin-top: 32px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  .jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 12px; }
+  .job { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .jh { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--soft); }
+  .jn { font-family: var(--disp); font-size: 32px; line-height: 1.05; margin: 4px 0 0; font-weight: 400; }
+  html[lang="zh-CN"] .jn { font-family: var(--cjk); font-size: 21px; font-weight: 700; margin-top: 6px; }
+  .jr { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .jb { font-size: 13.5px; margin: 8px 0 0; color: var(--ink); }
+
+  /* ── 02 Work (Case files: 3 Built + 2 Dependencies) ── */
+  .cf { border: 1px solid var(--rule); margin-top: 24px; background: var(--bg); }
+  .cf.dep { border-style: dashed; border-color: var(--soft); }
+  .cfh {
+    display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+    padding: 9px 16px; border-bottom: 1px solid var(--rule); background: var(--panel);
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft);
+  }
+  .cf.dep .cfh { border-bottom-style: dashed; border-bottom-color: var(--line); }
+  .tag { padding: 1px 8px; border: 1px solid var(--ink); color: var(--ink); font-weight: 700; }
+  .tag.dep { border-style: dashed; border-color: var(--soft); color: var(--soft); font-weight: 500; }
+  .cfh .vis { margin-left: auto; }
+  .cfb { padding: 22px; }
+  .cft { font-family: var(--disp); font-size: 42px; line-height: 1; margin: 0; font-weight: 400; }
+  html[lang="zh-CN"] .cft { font-family: var(--cjk); font-size: 26px; font-weight: 700; }
+  .cfs { margin: 8px 0 0; font-size: 15px; max-width: 70ch; }
+  .cf-dl { margin: 18px 0 0; display: grid; gap: 14px; }
+  .cf-dl > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding-top: 12px; border-top: 1px dotted var(--line); }
+  .cf-dl dt { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  .cf-dl dd { margin: 0; font-size: 13.5px; max-width: 72ch; }
+  .cf-dl ul { margin: 0; padding-left: 18px; }
+  .cf-dl li + li { margin-top: 6px; }
+
+  .px-mech {
+    margin-top: 22px; border: 1px solid var(--line); background: var(--panel);
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .px-mech > div { padding: 18px 20px; }
+  .px-mech > div + div { border-left: 1px solid var(--line); }
+  .px-mech h4 { margin: 0 0 12px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  .mech { list-style: none; margin: 0; padding: 0; }
+  .mech li { display: grid; grid-template-columns: 32px 86px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-top: 1px dotted var(--line); font-size: 13.5px; align-items: baseline; }
+  .mech li:first-child { border-top: 0; }
+  .mi { font-family: var(--disp); font-size: 20px; color: var(--soft); line-height: 1; }
+  .mk { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .dist { display: flex; height: 28px; gap: 2px; margin: 6px 0 12px; }
+  .dist i { display: block; height: 100%; }
+  .dist .a { background: var(--green); }
+  .dist .r { background: color-mix(in srgb, var(--green) 62%, transparent); }
+  .dist .f { border: 1.5px solid var(--green); }
+  .dist .b { background: var(--amber); }
+  .dist .o { background: color-mix(in srgb, var(--amber) 72%, transparent); }
+  .tr { display: grid; grid-template-columns: 14px 104px minmax(0, 1fr) 40px; gap: 8px; align-items: baseline; padding: 6px 0; border-top: 1px dotted var(--line); font-size: 12.5px; }
+  .tr .sw { width: 10px; height: 10px; margin-right: 0; }
+  .tn { font-weight: 700; }
+  .td { color: var(--soft); font-size: 12px; }
+  .tc { font-family: var(--disp); font-size: 22px; text-align: right; line-height: 1; }
+  .verdicts { margin: 12px 0 0; font-size: 12.5px; color: var(--soft); }
+  .verdicts b { color: var(--ink); font-weight: 700; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid2 .cf { margin-top: 20px; }
+  .cf .meta { margin-top: 12px; font-size: 12px; color: var(--soft); }
+  .sub-note { margin-top: 18px; font-size: 12px; color: var(--soft); }
+
+  /* ── 03 Journey ── */
+  .log { margin-top: 20px; }
+  .le { display: grid; grid-template-columns: 108px 104px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .ln { font-size: 12.5px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .lt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--rule); padding: 1px 7px; justify-self: start; color: var(--soft); }
+  .lt.inc { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+  .lh { font-weight: 700; margin: 0; font-size: 15.5px; }
+  .lb { margin: 4px 0 0; font-size: 14px; color: var(--soft); max-width: 70ch; }
+  .dead { display: flex; gap: 20px; align-items: center; margin-top: 18px; padding: 16px 20px; border: 1px dashed var(--rule); background: var(--panel); }
+  .dead b { font-family: var(--disp); font-size: 62px; font-weight: 400; line-height: .8; }
+
+  /* ── 04 Open Source ── */
+  .ohead { display: flex; gap: 40px; margin-top: 20px; flex-wrap: wrap; }
+  .ohead b { display: block; font-family: var(--disp); font-size: 56px; font-weight: 400; line-height: .9; }
+  .ohead span { font-size: 12px; color: var(--soft); display: block; margin-top: 6px; }
+  .olist { margin-top: 18px; }
+  .orow { display: grid; grid-template-columns: 210px minmax(0, 1fr) 160px 36px; gap: 16px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .orow a { font-weight: 700; text-decoration: none; }
+  .orow a:hover { text-decoration: underline; }
+  .ow { color: var(--soft); font-size: 12.5px; }
+  .ob { height: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+  .ob span { display: block; height: 100%; background: var(--ink); }
+  .oc { font-family: var(--disp); font-size: 24px; text-align: right; }
+  .note { margin-top: 16px; font-size: 12.5px; color: var(--soft); max-width: 72ch; }
+  .evidence { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .evidence h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 0 0 10px; }
+  .evidence p { margin: 8px 0; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .evidence span { color: var(--soft); }
+
+  /* ── 05 Contact / Dispatch slip ── */
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(24px, 4vw, 48px); align-items: center; margin-top: 18px; }
+  .contact-lead { font-size: clamp(20px, 2.3vw, 28px); line-height: 1.32; font-weight: 500; margin: 0; text-wrap: balance; }
+  .contact-sub { margin: 12px 0 0; font-size: 13.5px; color: var(--soft); max-width: 48ch; }
+  .slip { background: var(--panel); border: 1px dashed var(--rule); }
+  .slip-top { display: flex; justify-content: space-between; padding: 10px 18px; border-bottom: 1px dashed var(--rule); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+  .sf { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 18px; border-bottom: 1px dotted var(--line); font-size: 13.5px; }
+  .sf .k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); padding-top: 2px; }
+  .routes a { display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 18px; border-bottom: 1px dotted var(--line); text-decoration: none; font-size: 14px; }
+  .routes a:hover { background: var(--bg); color: var(--ink); }
+  .slip-foot { padding: 12px 18px; font-size: 12px; color: var(--soft); }
+
+  .footer {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    border-top: 1px solid var(--rule); padding: 16px clamp(18px, 4vw, 48px) 32px;
+    font-size: 11.5px; color: var(--soft);
+  }
+  .footer b { color: var(--ink); letter-spacing: .1em; text-transform: uppercase; }
+
+  @media (max-width: 980px) {
+    .stage { grid-template-columns: minmax(0, 1fr); }
+    .fpanel { max-width: 560px; }
+    .dock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .key { border-top: 1px solid var(--line); }
+    .key:nth-child(odd) { border-left: 0; }
+    .key:last-child { grid-column: 1 / -1; min-height: 70px; flex-direction: row; align-items: center; }
+    .two, .jobs, .grid2, .px-mech, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .px-mech > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .orow { grid-template-columns: minmax(0, 1fr) 36px; }
+    .ow, .ob { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .top { padding-left: 14px; gap: 10px; }
+    .mid { display: none; }
+    .tele { grid-template-columns: minmax(0, 1fr); }
+    .tele > div { border-left: 0; border-top: 1px solid var(--line); }
+    .tele > div:first-child { border-top: 0; }
+    .cf-dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .le { grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; }
+    .le > div:last-child { grid-column: 1 / -1; }
+    .mech li { grid-template-columns: 28px minmax(0, 1fr); }
+    .mech li span:last-child { grid-column: 2; }
+    .fl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot, .cur { animation: none !important; }
+    .key .kn, .f { transition: none; }
+  }
+</style>
 </head>
-<body><a class="skip-link" href="#main">{{skipLabel}}</a><div class="aw pal-crt lang-{{lang}}">
-<header class="top">
-<span class="brand">AW / CTRL</span>
-<span class="mid"><span><span class="dot"></span>{{t.signal}}</span><span class="clock">{{t.pit}} <time data-clock="">--:--</time> <span data-timezone="">ET</span></span></span>
-<div class="controls"><button aria-label="{{ themeLabel }}" class="theme-toggle" data-theme-toggle="" type="button">{{ themeButton }}</button><nav aria-label="{{ languageLabel }}" class="lgs"><a class="lg {{enCls}}" href="/" lang="en" hreflang="en" aria-current="{{enCurrent}}">EN</a><a class="lg {{zhCls}}" href="/zh/" lang="zh-CN" hreflang="zh-CN" aria-current="{{zhCurrent}}">中</a></nav></div></header><main class="stage" id="main">
-<div>
-<div aria-hidden="true" class="kick"><span>&gt; open personnel_file --id andrew</span><span>{{t.clr}} <b>OWNER</b></span></div>
-<h1 class="h1">
-<span class="sr">Andrew Wang. </span>
-<span aria-hidden="true" class="led">
-{% for row in rows %}
-<span class="lrow" style="grid-template-columns: repeat({{row.cols}}, minmax(0, 1fr)); width: {{row.w}}%">
-{% for c in row.cells %}<span class="{{c.cls}}" style="animation-delay: {{c.d}}ms"></span>{% endfor %}
-</span>
-{% endfor %}
-</span>
-<span class="statement">{{t.statement}}<span class="cn">王施元</span></span>
-</h1>
-<div class="quick">
-<a href="https://github.com/andrew05060414">GitHub ↗</a>
-<a href="https://www.linkedin.com/in/andrewwanglink/">LinkedIn ↗</a>
-<a href="mailto:andrewwangmail@gmail.com">andrewwangmail@gmail.com</a>
+<body>
+<div class="aw pal-crt">
+  <a class="skip-link" href="#main" data-k="skip">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#main">AW / CTRL</a>
+    <div class="mid">
+      <span><span class="dot"></span><span data-k="signal">SIGNAL: OPEN · SUMMER 2027</span></span>
+      <span class="clock"><span data-k="pit">PITTSBURGH</span> <time id="clock">--:--</time> <span id="tz">ET</span></span>
+    </div>
+    <div class="controls">
+      <button type="button" class="theme-toggle" id="themeBtn" data-k="themeBtn" aria-pressed="false">Light / Dark</button>
+      <div class="lgs" role="group" aria-label="Language" data-ka="aLang">
+        <button type="button" class="lg" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lg" data-lang="zh-CN" lang="zh-CN" aria-pressed="false">中</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap stage">
+      <div>
+        <div class="kick" aria-hidden="true">
+          <span>&gt; open personnel_file --id andrew</span>
+          <span><span data-k="clr">CLEARANCE</span> <b>OWNER</b></span>
+        </div>
+        <h1 class="h1">
+          <span class="sr">Andrew Wang · 王施元</span>
+          <span class="led-wrap" aria-hidden="true"><svg id="ledName" role="presentation"></svg></span>
+        </h1>
+        <div class="identity-row">
+          <span class="cn">王施元</span>
+          <span class="id-meta" data-k="idLine">MS ECE, Carnegie Mellon (Dec 2027) · BS CS, UC Santa Barbara (GPA 3.69)</span>
+        </div>
+        <p class="statement" data-k="statement">I build the governance layer around AI coding agents — issue contracts, risk-tiered merges, commit-bound verdicts — and ship a real application under it.</p>
+        <div class="chips">
+          <span class="chip solid" data-k="chipSeek">Seeking Summer 2027 internships</span>
+          <span class="chip" data-k="chipTrack">AI infrastructure · LLM systems · Backend &amp; Platform</span>
+        </div>
+        <div class="quick">
+          <a href="https://github.com/andrew05060414">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/andrewwanglink/">LinkedIn ↗</a>
+          <a href="mailto:andrewwangmail@gmail.com">andrewwangmail@gmail.com</a>
+        </div>
+        <div class="motto" data-k="motto">Agents build. Humans merge.</div>
+      </div>
+
+      <section class="fpanel" aria-label="665 PXRead pull requests by merge tier" data-ka="aField">
+        <div class="fh">
+          <span data-k="fieldH">665 pull requests · one square each</span>
+          <span>PXRead</span>
+        </div>
+        <div class="fbody">
+          <div class="field" id="field" role="img" aria-label="665 pull requests on PXRead by merge tier" data-ka="aFieldImg"></div>
+          <div class="fl">
+            <div><b data-d="t.a">185</b><span class="sw k-green"></span>auto</div>
+            <div><b data-d="t.r">221</b><span class="sw k-hollow"></span>ai-review</div>
+            <div><b data-d="t.f">203</b><span class="sw k-ring"></span>look-after</div>
+            <div><b data-d="t.b">43</b><span class="sw k-amber"></span>look-before</div>
+            <div><b data-d="t.o">13</b><span class="sw k-amber" style="opacity:.75"></span>owner</div>
+          </div>
+          <div class="cap">
+            <span><span class="sw k-green"></span><span data-k="lgGreen">green: merges on evidence alone</span></span>
+            <span><span class="sw k-ring"></span><span data-k="lgRing">hollow: merges on evidence, I read after</span></span>
+            <span><span class="sw k-amber"></span><span data-k="lgAmber">amber: waits for my sign-off</span></span>
+          </div>
+          <p class="snapshot-note" data-k="snapNote">Snapshot 2026-10-28 · Hover a square to inspect its PR tier.</p>
+        </div>
+        <div class="feed">
+          <span>›</span>
+          <span id="feedText" data-k="feedDefault">665 PRs classified · 0 merges performed by an agent alone</span>
+          <span class="cur" aria-hidden="true"></span>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <div class="tele">
+        <div><div class="tn" data-d="prs">1,008</div><div class="tl" data-k="t1">pull requests I've opened</div></div>
+        <div><div class="tn" data-d="ci">23,757</div><div class="tl" data-k="t2">CI runs on PXRead</div></div>
+        <div><div class="tn hold" data-d="agentMerges">0</div><div class="tl" data-k="t3">merges an agent made on its own — the policy forbids it</div></div>
+      </div>
+    </div>
+
+    <div class="dock-wrap">
+      <nav class="wrap dock" aria-label="Sections" data-ka="aNav">
+        <a class="key" href="#about"><span class="kn">01</span><span><span class="kl" data-k="k1">About</span><span class="ks" data-k="k1s">bio · education · 2 internships</span></span></a>
+        <a class="key" href="#work"><span class="kn">02</span><span><span class="kl" data-k="k2">What I built</span><span class="ks" data-k="k2s">3 built · 2 dependencies</span></span></a>
+        <a class="key" href="#journey"><span class="kn">03</span><span><span class="kl" data-k="k3">Journey</span><span class="ks" data-k="k3s">6 dated logs · 14 dead ends</span></span></a>
+        <a class="key" href="#oss"><span class="kn">04</span><span><span class="kl" data-k="k4">Open source</span><span class="ks" data-k="k4s">47 commits · 8 projects</span></span></a>
+        <a class="key" href="#contact"><span class="kn">05</span><span><span class="kl" data-k="k5">Contact</span><span class="ks" data-k="k5s">email · GitHub · LinkedIn</span></span></a>
+      </nav>
+    </div>
+
+    <div class="wrap sections">
+      <!-- 01 ABOUT (placed immediately after hero per DESIGN-HANDOFF §4) -->
+      <section class="win" id="about" aria-labelledby="about-title">
+        <div class="wh"><span>about.txt · <span data-k="ro">read-only</span></span><span>01 / 05</span></div>
+        <div class="wb">
+          <h2 class="wt" id="about-title" data-k="aboutT">About</h2>
+          <div class="two">
+            <div class="prose">
+              <p data-k="aP1">I'm Andrew Wang (王施元). I'm doing my MS in Electrical &amp; Computer Engineering at Carnegie Mellon (AI/ML Systems concentration), expected December 2027, after graduating in Computer Science from UC Santa Barbara in 2026.</p>
+              <p data-k="aP2">I design the system around coding agents rather than the agents themselves: what admits an issue, how I classify risk per file touched, how I bind review verdicts to exact commits, and where the policy requires me to stop and sign off. Everything on this page comes from a dated GitHub snapshot.</p>
+              <p data-k="aP3">I'm seeking Summer 2027 internships in AI infrastructure, LLM systems, backend &amp; distributed systems, platform engineering, and forward-deployed engineering.</p>
+            </div>
+            <div class="rec">
+              <div class="rr">
+                <div class="rk" data-k="eduK">Education</div>
+                <div class="rv" data-k="edu1V">MS ECE · Carnegie Mellon University</div>
+                <div class="rd" data-k="edu1D">AI/ML Systems · expected Dec 2027</div>
+              </div>
+              <div class="rr">
+                <div class="rv" data-k="edu2V">BS Computer Science · UC Santa Barbara</div>
+                <div class="rd" data-k="edu2D">GPA 3.69 · graduated 2026</div>
+              </div>
+              <div class="rr">
+                <div class="rk" data-k="seekK">Seeking Summer 2027</div>
+                <div class="role-chips">
+                  <span class="role-chip" data-k="r1">AI infrastructure / LLM systems</span>
+                  <span class="role-chip" data-k="r2">Backend &amp; distributed systems</span>
+                  <span class="role-chip" data-k="r3">Platform &amp; developer infra</span>
+                  <span class="role-chip" data-k="r4">Forward-deployed engineering</span>
+                </div>
+              </div>
+              <div class="rr">
+                <div class="rk" data-k="mailK">Direct contact</div>
+                <div class="rv"><a href="mailto:andrewwangmail@gmail.com">andrewwangmail@gmail.com</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jobs-hd" data-k="jobsH">Two internships · 2026</div>
+          <div class="jobs">
+            <div class="job">
+              <div class="jh"><span data-k="j1w">Shenzhen</span><span>Jun – Aug 2026</span></div>
+              <h3 class="jn" data-k="j1o">Longgang Data</h3>
+              <div class="jr" data-k="j1r">AI Infrastructure Engineering Intern</div>
+              <p class="jb" data-k="j1b">I deployed local LLMs and benchmarked TTFT, prefill, decode, concurrency, and throughput with evalscope across H100, AMD Ryzen AI Max+ 395, and Ascend 910B — comparing vLLM against llama.cpp.</p>
+            </div>
+            <div class="job">
+              <div class="jh"><span data-k="j2w">Wuhan</span><span>May – Jun 2026</span></div>
+              <h3 class="jn" data-k="j2o">BaDaTech</h3>
+              <div class="jr" data-k="j2r">AI Application Engineering Intern</div>
+              <p class="jb" data-k="j2b">I replaced a LangChain prototype over a legacy IT-operations database with a smaller custom orchestration layer, cutting a typical query from over two minutes to roughly twenty seconds.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 WORK (PXRead/Antiochus/Chronicle = BUILT; Multica/AgentsView = DEPENDENCY) -->
+      <section class="win" id="work" aria-labelledby="work-title">
+        <div class="wh"><span>case_files/ · <span data-k="ro">read-only</span></span><span>02 / 05</span></div>
+        <div class="wb">
+          <h2 class="wt" id="work-title" data-k="workT">What I built</h2>
+          <p class="wl" data-k="workL">Three systems I built and two I depend on. Every card states which, because an interviewer will open the repositories.</p>
+
+          <!-- 01 PXRead (includes the 4-gate delivery loop & tier evidence inside it) -->
+          <article class="cf" id="project-pxread">
+            <div class="cfh">
+              <span>CASE FILE 01</span>
+              <span class="tag" data-k="built">BUILT</span>
+              <span class="vis" data-k="priv">Private repo · <span data-d="n">665</span> PRs · <span data-d="ci">23,757</span> CI runs</span>
+            </div>
+            <div class="cfb">
+              <h3 class="cft">PXRead</h3>
+              <p class="cfs" data-k="pxSum">My personal reading and library system for mixed TXT and EPUB collections — and the real application where my entire AI delivery loop runs.</p>
+              <dl class="cf-dl">
+                <div>
+                  <dt data-k="dtProb">The problem</dt>
+                  <dd data-k="pxProb">Source files arrive with inconsistent names, duplicates, and competing versions. A flat file list loses reading progress and annotations whenever one edition supersedes another.</dd>
+                </div>
+                <div>
+                  <dt data-k="dtBuild">What I built</dt>
+                  <dd>
+                    <ul>
+                      <li data-k="pxB1">I separated works from readable editions, stored body files content-addressed, made revisions immutable, and used compare-and-set to advance HEAD.</li>
+                      <li data-k="pxB2">I built an import settlement flow that records source evidence and confidence before appending, forking, or queuing uncertain matches for review.</li>
+                      <li data-k="pxB3">I consolidated reading onto a single EPUB path with an annotation contract tested for reattachment and explicit detachment.</li>
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="px-mech">
+                <div>
+                  <h4 data-k="mechH">How I ship PXRead · four gates</h4>
+                  <ol class="mech">
+                    <li><span class="mi">01</span><span class="mk" data-k="g1k">Admit</span><span data-k="g1v">I require a falsifiable acceptance criterion before dispatching any issue.</span></li>
+                    <li><span class="mi">02</span><span class="mk" data-k="g2k">Classify</span><span data-k="g2v">I assign each PR the highest risk tier of any file it touches.</span></li>
+                    <li><span class="mi">03</span><span class="mk" data-k="g3k">Review</span><span data-k="g3v">I bind every review verdict to the reviewed commit; new pushes void old verdicts.</span></li>
+                    <li><span class="mi">04</span><span class="mk" data-k="g4k">Merge</span><span data-k="g4v">The policy allows or refuses a merge; no agent holds merge rights.</span></li>
+                  </ol>
+                </div>
+                <div>
+                  <h4 data-k="distH"><span data-d="n">665</span> pull requests by merge tier</h4>
+                  <div class="dist" aria-hidden="true">
+                    <i class="a" data-flex="a" style="flex:185"></i>
+                    <i class="r" data-flex="r" style="flex:221"></i>
+                    <i class="f" data-flex="f" style="flex:203"></i>
+                    <i class="b" data-flex="b" style="flex:43"></i>
+                    <i class="o" data-flex="o" style="flex:13"></i>
+                  </div>
+                  <div class="tr"><span class="sw k-green"></span><span class="tn">auto</span><span class="td" data-k="ta">merges on CI evidence alone</span><span class="tc" data-d="t.a">185</span></div>
+                  <div class="tr"><span class="sw k-hollow"></span><span class="tn">ai-review</span><span class="td" data-k="tr">merges on CI + commit-bound verdict</span><span class="tc" data-d="t.r">221</span></div>
+                  <div class="tr"><span class="sw k-ring"></span><span class="tn">look-after</span><span class="td" data-k="tf">merges on evidence, I read afterward</span><span class="tc" data-d="t.f">203</span></div>
+                  <div class="tr"><span class="sw k-amber"></span><span class="tn">look-before</span><span class="td" data-k="tb">waits for me before merge</span><span class="tc" data-d="t.b">43</span></div>
+                  <div class="tr"><span class="sw k-amber" style="opacity:.75"></span><span class="tn">owner</span><span class="td" data-k="to">only I can sign off</span><span class="tc" data-d="t.o">13</span></div>
+                  <p class="verdicts" data-k="vd"><b data-d="reviewed">161</b> reviewed · <b data-d="pass">150</b> pass · <b data-d="fail">9</b> fail · <b data-d="blocked">2</b> blocked · <b data-d="multiRound">49</b> took multiple rounds</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Antiochus & 03 Chronicle (BUILT) -->
+          <div class="grid2">
+            <article class="cf" id="project-antiochus">
+              <div class="cfh"><span>CASE FILE 02</span><span class="tag" data-k="built">BUILT</span><span class="vis" data-k="privShort">Private repo</span></div>
+              <div class="cfb">
+                <h3 class="cft">Antiochus</h3>
+                <p class="cfs" data-k="antSum">The governance and control plane I designed around PXRead: category ownership, dispatch boundaries, and publication rules.</p>
+                <p class="cfs" style="font-size:13.5px;color:var(--soft)" data-k="antBody">I codified 12 architecture decision records, single-authority fact ownership, and a 4-level data classification policy. This portfolio's own privacy gate enforces that exact policy.</p>
+                <div class="meta" data-k="antMeta">12 ADRs · 4-level data classification policy · 93 PRs</div>
+              </div>
+            </article>
+
+            <article class="cf" id="project-chronicle">
+              <div class="cfh"><span>CASE FILE 03</span><span class="tag" data-k="built">BUILT</span><span class="vis" data-k="privShort">Private repo</span></div>
+              <div class="cfb">
+                <h3 class="cft">Chronicle</h3>
+                <p class="cfs" data-k="chrSum">A single standard-library Python CLI front door over memory backends that I swapped three times without breaking callers.</p>
+                <p class="cfs" style="font-size:13.5px;color:var(--soft)" data-k="chrBody">I wrote an explicit route table and an outbound redaction wrapper across text, JSON, and JSONL so credentials never leave the machine while backend exit codes stay intact.</p>
+                <div class="meta" data-k="chrMeta">Python stdlib only · backend swapped 3× · outbound redaction</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 04 Multica & 05 AgentsView (DEPENDENCY) -->
+          <div class="grid2">
+            <article class="cf dep" id="project-multica">
+              <div class="cfh"><span>CASE FILE 04</span><span class="tag dep" data-k="dep">DEPENDENCY</span><span class="vis">multica-ai/multica</span></div>
+              <div class="cfb">
+                <h3 class="cft">Multica</h3>
+                <p class="cfs" data-k="mulSum">The agent execution runtime and work board. I adopted it deliberately instead of building one.</p>
+                <p class="cfs" style="font-size:13.5px;color:var(--soft)" data-k="mulBody">I did not build this project. My work is the integration layer and admission gates around it, plus 1 upstream PR.</p>
+                <div class="meta"><a href="https://github.com/multica-ai/multica">github.com/multica-ai/multica ↗</a> · <span data-k="mulMeta">1 upstream PR</span></div>
+              </div>
+            </article>
+
+            <article class="cf dep" id="project-agentsview">
+              <div class="cfh"><span>CASE FILE 05</span><span class="tag dep" data-k="dep">DEPENDENCY</span><span class="vis">kenn-io/agentsview</span></div>
+              <div class="cfb">
+                <h3 class="cft">AgentsView</h3>
+                <p class="cfs" data-k="agvSum">The local-first session search engine behind Chronicle. Built by others; I contribute parser and sync fixes upstream.</p>
+                <p class="cfs" style="font-size:13.5px;color:var(--soft)" data-k="agvBody">I did not write the search engine. I route Chronicle to it and send upstream bug fixes when I hit edge cases in daily use.</p>
+                <div class="meta"><a href="https://github.com/kenn-io/agentsview">github.com/kenn-io/agentsview ↗</a> · <span data-k="agvMeta">10 commits landed upstream</span></div>
+              </div>
+            </article>
+          </div>
+
+          <p class="sub-note" data-k="privNote">PXRead, Antiochus, and Chronicle are private repositories named with approval; no private code, internal paths, or hostnames are published.</p>
+        </div>
+      </section>
+
+      <!-- 03 JOURNEY -->
+      <section class="win" id="journey" aria-labelledby="journey-title">
+        <div class="wh"><span>journey.log · <span data-k="ro">read-only</span></span><span>03 / 05</span></div>
+        <div class="wb">
+          <h2 class="wt" id="journey-title" data-k="jT">Journey</h2>
+          <p class="wl" data-k="jL">Dated entries from my own engineering log. What I tried, what I reversed in a day, and what a $55 mistake taught me.</p>
+          <div class="log">
+            <div class="le">
+              <span class="ln">2026-09-06</span>
+              <span class="lt inc" data-k="kInc">Incident</span>
+              <div><h3 class="lh" data-k="jB1H">The $55 evening</h3><p class="lb" data-k="jB1B">An auto-reviewer triggered on every push fired 34 times in under two hours. I switched it to on-demand that same night and later gated reviews behind a passing CI run.</p></div>
+            </div>
+            <div class="le">
+              <span class="ln">2026-09-26</span>
+              <span class="lt" data-k="kRev">Reversal</span>
+              <div><h3 class="lh" data-k="jB2H">Reversed in one day</h3><p class="lb" data-k="jB2B">I put the human queue in a private repo on the 25th and moved it to the work board on the 26th. Reports get read; a repository of pending items doesn't.</p></div>
+            </div>
+            <div class="le">
+              <span class="ln">2026-09-26</span>
+              <span class="lt" data-k="kRet">Retraction</span>
+              <div><h3 class="lh" data-k="jB3H">Two defences withdrawn the same day</h3><p class="lb" data-k="jB3B">I proposed heavy per-action signatures and injection drills, then withdrew both within hours — over-engineering for a small private system.</p></div>
+            </div>
+            <div class="le">
+              <span class="ln">2026-09-27</span>
+              <span class="lt inc" data-k="kRule">Rule</span>
+              <div><h3 class="lh" data-k="jB4H">The rule caught its own failure (PX-460/461)</h3><p class="lb" data-k="jB4B">A week after I wrote the commit-binding rule, a passing verdict turned up that had reviewed a different commit than the one merged. Under the rule I wrote, it was already void.</p></div>
+            </div>
+            <div class="le">
+              <span class="ln">2026-09-28</span>
+              <span class="lt inc" data-k="kLeak">Leak</span>
+              <div><h3 class="lh" data-k="jB5H">The leak that built this site's gate</h3><p class="lb" data-k="jB5B">Splitting a repo left deleted documents readable in two public branches. I stopped sanitising before release and built a privacy-scan gate so the site is publishable by construction.</p></div>
+            </div>
+            <div class="le">
+              <span class="ln">2026-10-22</span>
+              <span class="lt" data-k="kTrust">Trust</span>
+              <div><h3 class="lh" data-k="jB6H">Owner sign-off shrank over time</h3><p class="lb" data-k="jB6B">Once the evidence held, I moved models, migrations, deploys, and auth down from owner sign-off to automatic review. Governance should loosen as trust is earned, not act as a one-way ratchet.</p></div>
+            </div>
+          </div>
+          <div class="dead">
+            <b>14</b>
+            <div>
+              <strong data-k="deadH">documented dead ends in my notes.</strong>
+              <div style="color: var(--soft); font-size: 13.5px" data-k="deadB">I record what failed — hand-written memory, dual model gateways, model-rated risk — so I don't build the same mistake twice.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 OPEN SOURCE -->
+      <section class="win" id="oss" aria-labelledby="oss-title">
+        <div class="wh"><span>upstream.log · <span data-k="ro">read-only</span></span><span>04 / 05</span></div>
+        <div class="wb">
+          <h2 class="wt" id="oss-title" data-k="oT">Open source</h2>
+          <p class="wl" data-k="oL">Fixes I land in the tools I use daily.</p>
+          <div class="ohead">
+            <div><b data-d="landed">47</b><span data-k="oC">commits landed upstream</span></div>
+            <div><b data-d="projects">8</b><span data-k="oP">projects</span></div>
+          </div>
+          <div class="olist" id="ossList"></div>
+          <p class="note" data-k="oNote">"Landed" counts authored and co-authored commits on the upstream default branch. Several maintainers close a PR and carry the change with my authorship kept, so counting merged PRs alone (28) undercounts landed work. Snapshot taken 2026-10-28.</p>
+          <div class="evidence">
+            <h3 data-k="evH">Selected public pull requests</h3>
+            <p><a href="https://github.com/lidge-jun/opencodex/pull/7701">lidge-jun/opencodex #7701 ↗</a><span>fix(xai): publish the subscription lane's widest context rung for Grok 4.5-4.7</span></p>
+            <p><a href="https://github.com/kenn-io/agentsview/pull/2439">kenn-io/agentsview #2439 ↗</a><span>fix(parser): read DeepSeek Harness sessions that log job lifecycle events</span></p>
+            <p><a href="https://github.com/wess09/AzurPilot/pull/803">wess09/AzurPilot #803 ↗</a><span>fix(config): remove stdout side-effects when reading/writing config</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 CONTACT -->
+      <section class="win" id="contact" aria-labelledby="contact-title">
+        <div class="wh"><span>dispatch_slip · <span data-k="ro">read-only</span></span><span>05 / 05</span></div>
+        <div class="wb">
+          <h2 class="wt" id="contact-title" data-k="dT">Contact</h2>
+          <div class="contact-grid">
+            <div>
+              <p class="contact-lead" data-k="dLead">Building AI infrastructure, LLM systems, or developer platforms? I'd like to talk.</p>
+              <p class="contact-sub" data-k="dSub">I'm looking for Summer 2027 internships. Email is the fastest way to reach me — I'll send my résumé on request.</p>
+            </div>
+            <div class="slip">
+              <div class="slip-top"><span data-k="slip">Dispatch slip</span><span>AW-2027</span></div>
+              <div class="sf"><span class="k" data-k="fTo">To</span><span>Andrew Wang · 王施元</span></div>
+              <div class="sf"><span class="k" data-k="fRe">Re</span><span data-k="fReV">Summer 2027 · AI infra / LLM systems</span></div>
+              <div class="routes">
+                <a href="mailto:andrewwangmail@gmail.com"><span>andrewwangmail@gmail.com</span><span>@</span></a>
+                <a href="https://github.com/andrew05060414"><span>github.com/andrew05060414</span><span>↗</span></a>
+                <a href="https://www.linkedin.com/in/andrewwanglink/"><span>linkedin.com/in/andrewwanglink</span><span>↗</span></a>
+              </div>
+              <div class="slip-foot" data-k="dFoot">No phone number or public résumé PDF is posted here, by design.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <b data-k="motto">Agents build. Humans merge.</b>
+    <span data-k="foot">Every number comes from a GitHub snapshot taken 2026-10-28 · Site updated 2026-11-26</span>
+    <span>© 2026 Andrew Wang</span>
+  </footer>
 </div>
-<p class="identity-line">{{identityLine}}</p><nav class="featured-links" aria-label="{{featuredLabel}}"><a href="#project-pxread">PXRead ↗</a><a href="#project-antiochus">Antiochus ↗</a><a href="#project-chronicle">Chronicle ↗</a></nav>
-</div>
-<section aria-label="{{t.fieldH}}" class="fpanel">
-<div class="fh"><span>{{t.fieldH}}</span><span>PXRead</span></div>
-<div class="fbody">
-<div aria-label="{{t.fieldAria}}" class="field" role="img">
-{% for f in field %}<span class="{{f.cls}}" style="animation-delay: {{f.d}}ms"></span>{% endfor %}
-</div>
-<div class="fl">
-{% for x in tiers %}<div><b>{{x.n}}</b><span class="sw {{x.sw}}"></span>{{x.name}}</div>{% endfor %}
-</div>
-<div class="cap"><span><span class="sw k-green"></span>{{t.lgGreen}}</span><span><span class="sw k-amber"></span>{{t.lgAmber}}</span><span><span class="sw k-ring"></span>{{t.lgRing}}</span></div>
-<p class="snapshot-note">{{snapshotNote}} <a data-panel="work" href="#work">{{methodLink}}</a></p></div>
-<div aria-live="off" class="feed"><span>›</span><span>{{feed}}</span><span class="cur"></span></div>
-</section>
-</main><nav aria-label="{{t.navAria}}" class="dock">
-{% for k in keys %}
-<a class="key" data-panel="{{k.id}}" href="#{{k.id}}"><span class="kn">{{k.n}}</span><span><span class="kl">{{k.l}}</span><br/><span class="ks">{{k.s}}</span></span></a>
-{% endfor %}
-</nav><div class="archives"><section aria-labelledby="about-title" class="win file-section" id="about"><div class="wh"><span>about.txt · {{t.ro}}</span><a class="x close-file" data-close="" href="#main">{{t.close}} ×</a></div>
-<h2 class="wt" id="about-title">{{t.aboutT}}</h2>
-<div class="two">
-<div class="prose">{% for p in t.aboutP %}<p>{{p}}</p>{% endfor %}</div>
-<div class="rec">
-{% for e in t.edu %}<div class="rr"><div class="rk">{{e.k}}</div><div class="rv">{{e.v}}</div><div class="rd">{{e.d}}</div></div>{% endfor %}
-<div class="rr"><div class="rk">{{t.seekK}}</div><div class="rv">{{t.seekV}}</div>
-<div class="chips">{% for r in t.roles %}<span class="chip">{{r}}</span>{% endfor %}</div></div>
-</div>
-</div>
-<div class="jobs">
-{% for j in t.jobs %}
-<div class="job"><div class="jh"><span>{{j.where}}</span><span>{{j.when}}</span></div><h3 class="jn">{{j.org}}</h3><div class="jr">{{j.role}}</div><p class="jb">{{j.body}}</p></div>
-{% endfor %}
-</div>
-</section><section aria-labelledby="work-title" class="win file-section" id="work"><div class="wh"><span>case_files/ · {{t.ro}}</span><a class="x close-file" data-close="" href="#main">{{t.close}} ×</a></div>
-<h2 class="wt" id="work-title">{{t.workT}}</h2>
-<p class="wl">{{t.workL}}</p>
-<div class="project-cases">
-{% for project in projects %}
-<article class="project-case" id="{{project.id}}">
-<header class="project-heading"><h3 class="cft">{{project.name}}</h3><span class="tag">{{t.built}}</span></header>
-<p class="project-summary">{{project.summary}}</p>
-<dl class="project-details"><div><dt>{{problemLabel}}</dt><dd>{{project.problem}}</dd></div>
-<div><dt>{{engineeringLabel}}</dt><dd><ul>{% for item in project.engineering %}<li>{{item}}</li>{% endfor %}</ul></dd></div>
-<div><dt>{{evidenceLabel}}</dt><dd>{{project.evidence}}</dd></div></dl>
-</article>
-{% endfor %}
-</div>
-<details class="historical-grid"><summary>{{historicalHeading}}</summary>
-<p class="snapshot-note">{{historicalPolicy}}</p>
-{% for x in tiers %}<div class="tr"><span class="sw {{x.sw}}"></span><span class="tn">{{x.name}}</span><span class="td">{{x.d}}</span><span class="tc">{{x.n}}</span></div>{% endfor %}
-</details>
-<p class="note">{{privateNote}}</p></section><section aria-labelledby="journey-title" class="win file-section" id="journey"><div class="wh"><span>journey.log · {{t.ro}}</span><a class="x close-file" data-close="" href="#main">{{t.close}} ×</a></div>
-<h2 class="wt" id="journey-title">{{t.jT}}</h2>
-<p class="wl">{{t.jL}}</p>
-<div class="log">
-{% for b in beats %}
-<div class="le"><span class="ln">LOG {{b.no}}</span><span class="lt">{{b.tag}}</span><div class="lx"><h3 class="lh">{{b.h}}</h3><p class="lb">{{b.b}}</p></div></div>
-{% endfor %}
-</div>
-<div class="dead"><b>14</b><div><strong>{{t.deadH}}</strong><div style="color: var(--soft); font-size: 13.5px">{{t.deadB}}</div></div></div>
-</section><section aria-labelledby="oss-title" class="win file-section" id="oss"><div class="wh"><span>upstream.log · {{t.ro}}</span><a class="x close-file" data-close="" href="#main">{{t.close}} ×</a></div>
-<h2 class="wt" id="oss-title">{{t.oT}}</h2>
-<p class="wl">{{t.oL}}</p>
-<div class="ohead"><div><b>47</b><span>{{t.oC}}</span></div><div><b>8</b><span>{{t.oP}}</span></div></div>
-<div style="margin-top: 22px">
-{% for o in oss %}
-<div class="orow"><a href="{{o.url}}">{{o.name}}</a><span class="ow">{{o.what}}</span><span class="ob"><span style="width: {{o.pct}}%"></span></span><span class="oc">{{o.n}}</span></div>
-{% endfor %}
-</div>
-<p class="note">{{t.oNote}}</p>
-<div class="evidence"><h3>{{evidenceHeading}}</h3>{% for p in evidence %}<p><a href="{{p.url}}">{{p.repo}} #{{p.number}} ↗</a><span>{{p.title}}</span></p>{% endfor %}</div></section><section aria-labelledby="dispatch-title" class="win file-section" id="dispatch"><div class="wh"><span>dispatch_slip · {{t.ro}}</span><a class="x close-file" data-close="" href="#main">{{t.close}} ×</a></div>
-<h2 class="wt" id="dispatch-title">{{t.dT}}</h2>
-<p class="wl">{{t.dL}}</p>
-<div class="slip">
-<div class="slip-top"><span>{{t.slip}}</span><span>AW-2027</span></div>
-<div class="sf"><span class="k">{{t.to}}</span><span>Andrew Wang · 王施元</span></div>
-<div class="sf"><span class="k">{{t.re}}</span><span>{{t.reV}}</span></div>
-<div class="sf"><span class="k">{{t.need}}</span><span>{{t.needV}}</span></div>
-<div class="routes">
-<a href="https://github.com/andrew05060414"><span>github / andrew05060414</span><span>↗</span></a>
-<a href="https://www.linkedin.com/in/andrewwanglink/"><span>linkedin / andrewwanglink</span><span>↗</span></a>
-<a href="mailto:andrewwangmail@gmail.com"><span>andrewwangmail@gmail.com</span><span>@</span></a>
-<a href="mailto:andrewwangmail@gmail.com?subject=Resume%20request"><span>{{resumeLabel}}</span><span>↗</span></a></div>
-<div class="slip-foot">{{t.dFoot}}</div>
-</div>
-</section></div><footer class="footer"><span>Andrew Wang · 王施元</span><a href="https://github.com/andrew05060414/andrew05060414.github.io">{{sourceLabel}} ↗</a><span>{{updatedLabel}} 2026-11-15</span></footer>
-</div></body></html>
+
+<script>
+const DATA = {"snapshot":"2026-10-28","tiers":"abrrrrrrrrfrarfrbabffrbrrrrrrfarrrrrrrfbfarraararrffrrffrrrrrrrarrrffffrrrrrrrbrffrrrrrrffrrrfrrbrrrrrrrrrarfffrfrrrrrffrraffrrfffarrrarrfffffffffrfrffarfrrrrfrrrfbfffaffrbaffrfrfbrrfrbfbrrfrrrrrrrrrfrfrrrffafaaaarffrbabffarbfrffffafbraffbrbffaarffrbaaaaarfarffbffrfraaaaafabffrffrbfrrffbarafffffffffrfffaafaaaffaarfrffffffraaffraabbrarraaaaaaaaaaaarfrraaaaaaaaroarrafrrraaaabfararrffffaarrafrafafbffrarafararrfffrfaaaaaaaaaaaabaabfafabfffaaaaaaaafffaaafrfbffaaafafaafrfrfoafaoaboararrfaorrarafaboafrfrfbffaaffoafaaaaffbafrararaofaaaffaaaaaafbffrbrraafoafarrrrraraooarfrorrrafarbfrarfboarfrfraaaffarrrrafaafrfrfraafraaaarraffffrfrffbffrrrrfrarfaaarfrffbfbraffraarrb","reviewed":161,"pass":150,"fail":9,"blocked":2,"multiRound":49,"agentMerges":0,"prs":1008,"ci":23757,"landed":47,"projects":8,"upstream":[["opencodex","lidge-jun",18,"Provider proxy for Codex CLI & Claude Code","Codex CLI 与 Claude Code 的 provider 代理"],["agentsview","kenn-io",10,"Session search for coding agents","编码 agent 的本地会话检索"],["AzurPilot","wess09",6,"Game automation toolkit","游戏自动化工具"],["Stronghold-Protocol","sganggs",5,"Browser tower-defense fan remake","浏览器塔防同人重制"],["cockpit-tools","jlcodes99",3,"Account manager for AI coding IDEs","AI 编程 IDE 多账号管理"],["hstry","byteowlz",3,"Unified history for AI agents","AI agent 统一历史"],["agentmemory","rohitg00",1,"Persistent memory for coding agents","编码 agent 持久记忆"],["AzurPilotLauncher","wess09",1,"Launcher for AzurPilot","AzurPilot 启动器"]]};
+
+const G = {
+  A:'01110 10001 10001 11111 10001 10001 10001',
+  N:'10001 11001 10101 10011 10001 10001 10001',
+  D:'11110 10001 10001 10001 10001 10001 11110',
+  R:'11110 10001 10001 11110 10100 10010 10001',
+  E:'11111 10000 10000 11110 10000 10000 11111',
+  W:'10001 10001 10001 10101 10101 10101 01010',
+  G:'01111 10000 10000 10111 10001 10001 01111',
+  ' ':'000 000 000 000 000 000 000'
+};
+const NS = 'http://www.w3.org/2000/svg';
+function drawLedName(isPaper) {
+  const svg = document.getElementById('ledName');
+  svg.innerHTML = '';
+  const lines = ['ANDREW', 'WANG'];
+  const cs = getComputedStyle(document.querySelector('.aw'));
+  const ink = cs.getPropertyValue('--ink').trim();
+  const off = cs.getPropertyValue('--off').trim();
+  let W = 0, y0 = 0;
+  const cells = [];
+  lines.forEach((line, li) => {
+    let x = 0;
+    for (const ch of line) {
+      const rows = G[ch].split(' ');
+      rows.forEach((row, ry) => {
+        [...row].forEach((b, rx) => {
+          if (b === '1' || !isPaper) cells.push([x + rx, y0 + ry, b === '1']);
+        });
+      });
+      x += rows[0].length + 1;
+    }
+    W = Math.max(W, x - 1);
+    y0 += 7 + (li < lines.length - 1 ? 2 : 0);
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${y0}`);
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  const frag = document.createDocumentFragment();
+  for (const [x, y, on] of cells) {
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', x); r.setAttribute('y', y);
+    r.setAttribute('width', '0.84'); r.setAttribute('height', '0.84');
+    r.setAttribute('rx', isPaper ? '0' : '0.08');
+    r.setAttribute('fill', on ? ink : off);
+    frag.appendChild(r);
+  }
+  svg.appendChild(frag);
+}
+
+/* 665 PR classification square field */
+const TIER_CLASS = { a: 'k-green', r: 'k-hollow', f: 'k-ring', b: 'k-amber', o: 'k-amber' };
+const TIER_NAME = { a: 'auto', r: 'ai-review', f: 'look-after', b: 'look-before', o: 'owner' };
+(function buildField() {
+  const box = document.getElementById('field');
+  const feed = document.getElementById('feedText');
+  const frag = document.createDocumentFragment();
+  [...DATA.tiers].forEach((t, idx) => {
+    const s = document.createElement('span');
+    s.className = 'f ' + TIER_CLASS[t];
+    if (t === 'o') s.style.opacity = '0.75';
+    s.title = `PR #${idx + 1} / ${DATA.tiers.length} · ${TIER_NAME[t]}`;
+    s.addEventListener('pointerenter', () => {
+      feed.textContent = `PR ${idx + 1} / ${DATA.tiers.length} · tier: ${TIER_NAME[t]}`;
+    });
+    frag.appendChild(s);
+  });
+  box.appendChild(frag);
+  box.addEventListener('pointerleave', () => {
+    const lang = document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en';
+    feed.textContent = lang === 'en' ? EN.feedDefault : ZH.feedDefault;
+  });
+})();
+
+/* Clock */
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+  const tzPart = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'short' }).formatToParts(now).find(p => p.type === 'timeZoneName');
+  if (tzPart) document.getElementById('tz').textContent = tzPart.value;
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+/* Theme toggle */
+const rootEl = document.querySelector('.aw');
+const themeBtn = document.getElementById('themeBtn');
+let theme = 'crt';
+try { theme = localStorage.getItem('aw-v2-theme') === 'paper' ? 'paper' : 'crt'; } catch {}
+function applyTheme() {
+  const isPaper = theme === 'paper';
+  rootEl.classList.toggle('pal-paper', isPaper);
+  rootEl.classList.toggle('pal-crt', !isPaper);
+  document.querySelector('meta[name="theme-color"]').content = isPaper ? '#eae7df' : '#0a0b09';
+  themeBtn.setAttribute('aria-pressed', String(isPaper));
+  drawLedName(isPaper);
+}
+applyTheme();
+themeBtn.addEventListener('click', () => {
+  theme = theme === 'crt' ? 'paper' : 'crt';
+  applyTheme();
+  try { localStorage.setItem('aw-v2-theme', theme); } catch {}
+});
+
+/* i18n */
+const EN = {};
+document.querySelectorAll('[data-k]').forEach(el => { EN[el.dataset.k] ??= el.innerHTML; });
+const ENA = {};
+document.querySelectorAll('[data-ka]').forEach(el => { ENA[el.dataset.ka] ??= el.getAttribute('aria-label'); });
+
+const ZH = {
+  pageTitle: '王施元 · Andrew Wang — 系统与 AI 基础设施',
+  skip: '跳到正文',
+  signal: '信号：开放 · 2027 暑期',
+  pit: '匹兹堡',
+  themeBtn: '浅 / 深',
+  clr: '权限',
+  idLine: 'CMU ECE 硕士（2027.12 毕业）· UCSB CS 本科（GPA 3.69）',
+  statement: '我为 AI 编码 agent 构建外层治理系统——任务准入契约、按风险分档合并、审查结论绑定提交——并在这套规则下交付一个真实应用。',
+  chipSeek: '寻找 2027 暑期实习',
+  chipTrack: 'AI 基础设施 · LLM 系统 · 后端与平台工程',
+  motto: '代理写码，人握合并键。',
+  fieldH: '665 个 Pull Request · 一格一个',
+  lgGreen: '绿色：凭证据合并',
+  lgRing: '空心：凭证据合并，我事后看',
+  lgAmber: '琥珀：等我签字',
+  snapNote: '快照 2026-10-28 · 悬停方格可查看该 PR 档位。',
+  feedDefault: '665 个 PR 已分类 · agent 独自完成的合并数为 0',
+  t1: '我开过的 PR',
+  t2: 'PXRead 跑过的 CI',
+  t3: 'agent 自己完成的合并——策略禁止',
+  k1: '关于我', k1s: '简介 · 学历 · 两段实习',
+  k2: '我做的东西', k2s: '3 个自研 · 2 个依赖',
+  k3: '历程日志', k3s: '6 条日志 · 14 条死路',
+  k4: '开源贡献', k4s: '47 个提交 · 8 个项目',
+  k5: '联系我', k5s: '邮箱 · GitHub · LinkedIn',
+  ro: '只读',
+  aboutT: '关于我',
+  aP1: '我是王施元（Andrew Wang）。我在卡内基梅隆大学读电气与计算机工程硕士（AI/ML Systems 方向，预计 2027 年 12 月毕业），此前于 2026 年在加州大学圣塔芭芭拉分校完成计算机科学本科。',
+  aP2: '我做的是编码 agent 外面那一层系统，而不是 agent 本身：什么任务允许派发、改动按文件怎么定风险档、审查结论如何绑定到具体 commit，以及哪里必须停下来等我签字。本页所有数字来自带日期的 GitHub 快照。',
+  aP3: '我正在寻找 2027 暑期实习，方向包括 AI 基础设施、LLM 系统、后端与分布式系统、平台工程与 Forward-Deployed Engineering。',
+  eduK: '教育背景',
+  edu1V: 'ECE 硕士 · 卡内基梅隆大学',
+  edu1D: 'AI/ML Systems 方向 · 预计 2027 年 12 月毕业',
+  edu2V: '计算机科学学士 · 加州大学圣塔芭芭拉分校',
+  edu2D: 'GPA 3.69 · 2026 年毕业',
+  seekK: '求职方向 · 2027 暑期',
+  r1: 'AI 基础设施 / LLM 系统',
+  r2: '后端与分布式系统',
+  r3: '平台与开发者基础设施',
+  r4: 'Forward-Deployed Engineering',
+  mailK: '直接联系',
+  jobsH: '2026 年的两段实习',
+  j1w: '深圳', j1o: '龙岗数据', j1r: 'AI 基础设施工程实习生',
+  j1b: '我独立负责本地 LLM 部署与异构硬件压测，用 evalscope 在 H100、AMD Ryzen AI Max+ 395 与昇腾 910B 上对比 vLLM 和 llama.cpp 的 TTFT、Prefill、Decode 与吞吐。',
+  j2w: '武汉', j2o: '巴达科技', j2r: 'AI 应用工程实习生',
+  j2b: '我用更小的自研编排层替换原有的 LangChain 运维查询原型，将典型查询耗时从 2 分钟以上降到约 20 秒。',
+  workT: '我做的东西',
+  workL: '三个我自己构建的系统，两个我依赖的项目。每张卡片都标明归属，方便面试时直接核对仓库。',
+  built: '自研 BUILT', dep: '依赖 DEPENDENCY',
+  priv: '私有仓库 · <span data-d="n">665</span> 个 PR · <span data-d="ci">23,757</span> 次 CI',
+  privShort: '私有仓库',
+  pxSum: '我的个人阅读与书库系统（支持来源混杂的 TXT 与 EPUB）——也是整套 AI 交付闭环真正在跑的应用。',
+  dtProb: '要解决的问题', dtBuild: '我做了什么',
+  pxProb: '来源文件的命名不统一、版本重复。平铺文件列表在版本替换时会丢失阅读进度与标注。',
+  pxB1: '我设计了 Work/Edition 双层模型，正文文件按内容哈希托管、修订不可变，并用 compare-and-set 推进 HEAD。',
+  pxB2: '我实现了带来源证据和置信度的导入裁决流，冲突项进入待审队列而不直接写为事实。',
+  pxB3: '我将阅读统一到单条 EPUB 路径，并围绕标注锚点重挂与失配编写契约测试。',
+  mechH: '我如何交付 PXRead · 四道门',
+  g1k: '准入', g1v: '没有可证伪的验收标准，我就不允许派发任务。',
+  g2k: '分级', g2v: '我按 PR 触及的所有文件中最高风险的一档定级。',
+  g3k: '审查', g3v: '我把每条审查结论绑定到具体 commit；代码更新即作废。',
+  g4k: '合并', g4v: '策略决定能否合并；没有任何 agent 拥有合并权限。',
+  distH: '<span data-d="n">665</span> 个 PR 按合并档位分布',
+  ta: '仅凭 CI 证据合并', tr: 'CI + 绑定提交的审查结论合并', tf: '凭证据合并，我事后再看', tb: '合并前先等我看', to: '只有我能签字',
+  vd: '<b data-d="reviewed">161</b> 个经过审查 · <b data-d="pass">150</b> 通过 · <b data-d="fail">9</b> 未通过 · <b data-d="blocked">2</b> 阻塞 · <b data-d="multiRound">49</b> 轮次大于 1',
+  antSum: '围绕 PXRead 设计的控制平面与交付治理体系：类别归属、派工边界与发布规则。',
+  antBody: '我整理了 12 条架构决策记录（ADR）、单一权威事实来源规则，以及四级数据分级策略——本网站自身的隐私门禁正是按这套策略实现的。',
+  antMeta: '12 条 ADR · 四级数据分级策略 · 93 个 PR',
+  chrSum: '只用 Python 标准库写的单入口命令行前门，背后的记忆后端换过三次而调用方无需改动。',
+  chrBody: '我写了显式路由表与出站脱敏包装层，覆盖纯文本、JSON 和 JSONL，确保敏感凭据不离开本机且原样保留后端退出码。',
+  chrMeta: '仅用 Python 标准库 · 后端更换过 3 次 · 出站脱敏',
+  mulSum: 'Agent 运行时与任务看板。我有意识地直接采用它，而不是重造一个。',
+  mulBody: '这个项目不是我做的。我负责的是外层的集成方式、任务准入条件与门禁策略，并给上游提过 1 个 PR。',
+  mulMeta: '1 个上游 PR',
+  agvSum: 'Chronicle 背后的本地优先会话检索引擎。由他人构建，我向上游提交解析和同步修复。',
+  agvBody: '检索引擎不是我写的。我把 Chronicle 接到它上面，并在日常使用碰到边界问题时给上游修 bug。',
+  agvMeta: '上游合入 10 个 commit',
+  privNote: 'PXRead、Antiochus 与 Chronicle 为经本人同意列名的私有仓库；这里不公开任何私有代码、本地路径或内部主机名。',
+  jT: '历程日志',
+  jL: '摘自我自己的工程日志：试过什么、一天之内推翻了什么，以及一次 $55 事故给我的教训。',
+  kInc: '事故', kRev: '推翻', kRet: '撤回', kRule: '规则', kLeak: '泄漏', kTrust: '信任',
+  jB1H: '那个花了 $55 的晚上',
+  jB1B: '每次推送都触发的自动审查在两小时内跑了 34 次。我当晚就改成了按需触发，后来进一步改成仅在 CI 通过后触发。',
+  jB2H: '一天之内推翻',
+  jB2B: '25 号我把人工处理队列放进私有仓库，26 号就挪回了工作看板。汇报会被看，堆满待办文件的仓库不会。',
+  jB3H: '当天收回的两道防御',
+  jB3B: '我提出了逐动作签名和注入演练两道重型控制，当天就自己撤回了——对小规模私有系统属于过度设计。',
+  jB4H: '规则抓到了它自己要防的漏洞（PX-460/461）',
+  jB4B: '我写下“结论绑定提交”一周后，就出现了一个通过结论审的不是合并的 commit。按我定的新规则，它本来就已经作废。',
+  jB5H: '催生本站隐私门禁的那次泄漏',
+  jB5B: '一次拆分仓库时，已删除文档仍留在两个公开分支里可读。此后我不再靠发布前临时清理，而是通过隐私扫描门禁保证生来可发布。',
+  jB6H: '需要我签字的范围随证据收窄',
+  jB6B: '证据跑稳之后，我把模型、迁移、部署入口和鉴权从“本人签字”降到自动审查。信任建立时治理应当随之放松，而不是单向收紧。',
+  deadH: '条有记录的弯路。',
+  deadB: '我把没走通的路（手写记忆库、双模型网关、让模型自评风险等）写下来，免得自己再踩第二遍。',
+  oT: '开源贡献', oL: '我在日常使用的工具里落地的修复。',
+  oC: '个 commit 合入上游', oP: '个项目',
+  oNote: '“合入”按上游默认分支上我本人署名或共同署名的 commit 计。部分维护者会关闭 PR 后保留我的署名代为带入，因此只统计直接合并的 PR（28 个）会低估实际落地数。数据快照采自 2026-10-28。',
+  evH: '部分公开 PR 链接',
+  dT: '联系我',
+  dLead: '你在做 AI 基础设施、LLM 系统或开发者平台？欢迎聊聊。',
+  dSub: '我正在寻找 2027 年暑期实习机会。邮件联系最快，简历可通过邮件索取。',
+  slip: '派工单', fTo: '收件人', fRe: '事由', fReV: '2027 暑期实习 · AI 基础设施 / LLM 系统',
+  dFoot: '这里刻意不放手机号和公开简历 PDF。',
+  foot: '所有数字均来自 2026-10-28 的 GitHub 快照 · 网站更新 2026-11-26'
+};
+const ZHA = {
+  aLang: '语言切换',
+  aField: 'PXRead 665 个 PR 的合并档位分布图',
+  aFieldImg: 'PXRead 665 个 PR 按合并档位从早到晚排列的方格图',
+  aNav: '页面分区导航'
+};
+
+function renderUpstream(lang) {
+  const box = document.getElementById('ossList');
+  box.innerHTML = DATA.upstream.map(([name, owner, count, whatEn, whatZh]) => {
+    const pct = Math.round((count / 18) * 100);
+    const what = lang === 'en' ? whatEn : whatZh;
+    return `<div class="orow">
+      <a href="https://github.com/${owner}/${name}">${owner}/${name} ↗</a>
+      <span class="ow">${what}</span>
+      <span class="ob" aria-hidden="true"><span style="width:${pct}%"></span></span>
+      <span class="oc">${count}</span>
+    </div>`;
+  }).join('');
+}
+
+function setLang(lang) {
+  const isZh = lang === 'zh-CN';
+  document.documentElement.lang = lang;
+  const dict = isZh ? ZH : EN;
+  document.querySelectorAll('[data-k]').forEach(el => {
+    const v = dict[el.dataset.k];
+    if (v != null) el.innerHTML = v;
+  });
+  const adict = isZh ? ZHA : ENA;
+  document.querySelectorAll('[data-ka]').forEach(el => {
+    const v = adict[el.dataset.ka];
+    if (v != null) el.setAttribute('aria-label', v);
+  });
+  document.title = dict.pageTitle;
+  renderUpstream(isZh ? 'zh-CN' : 'en');
+  document.querySelectorAll('.lg').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  try { localStorage.setItem('aw-v2-lang', lang); } catch {}
+}
+
+document.querySelectorAll('.lg').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+const qLang = new URLSearchParams(location.search).get('lang');
+setLang(qLang === 'zh' ? 'zh-CN' : qLang === 'en' ? 'en' : '__DEFAULT_LANG__');
+</script>
+</body>
+</html>
