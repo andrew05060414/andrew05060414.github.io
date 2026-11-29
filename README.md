@@ -2,7 +2,7 @@
 
 Personal website for Andrew Wang, an MS ECE student at Carnegie Mellon working on LLM infrastructure, backend systems, and reliable AI-assisted development.
 
-**[Visit the website](https://andrew05060414.github.io/)** · **[中文版](https://andrew05060414.github.io/zh/)**
+**[Visit the website](https://awang.uk/)** · **[中文版](https://awang.uk/zh/)**
 
 This repository is the canonical source for the website. It implements the owner's approved Console / PR-grid design as static HTML, CSS, and a small progressive enhancement script. The former design exploration is retained separately; no private repository history or raw conversation logs are included here.
 
