@@ -144,6 +144,8 @@ def verify():
             assert u.startswith(f'{BASE}/'), f'JSON-LD URL must use {BASE}: {u}'
         person = by_type['Person']
         assert person.get('name') == 'Andrew Wang'
+        assert 'homeLocation' not in person, 'Person.homeLocation must not be inferred from the header clock'
+        assert 'image' not in person, 'Person.image must not reuse the site social banner'
         for alt in ('王施元', 'Shiyuan Wang', 'andrew05060414'):
             assert alt in person.get('alternateName', []), f'Missing alternateName {alt}'
             assert alt in strip_scripts_and_styles(text), f'JSON-LD alternateName {alt} missing from visible HTML'
@@ -156,6 +158,11 @@ def verify():
         profile_page = by_type['ProfilePage']
         assert profile_page.get('url') == canonical
         assert profile_page.get('inLanguage') == lang
+
+        # Verify static no-JS H1 fallback and progressive LED toggle hooks.
+        assert 'class="h1-name"' in text, 'Expected visible no-JS H1 fallback .h1-name'
+        assert '.aw:not(.led-ready) .led-wrap' in text and '.aw.led-ready .h1-name' in text, 'Expected CSS no-JS/LED H1 toggle'
+        assert "classList.add('led-ready')" in text, 'Expected JS to mark .led-ready after drawing SVG'
 
         # Verify static pre-rendered content without JS execution.
         static_body = strip_scripts_and_styles(text)

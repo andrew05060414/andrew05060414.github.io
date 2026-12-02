@@ -164,6 +164,26 @@ __JSON_LD__
   }
   .kick b { color: var(--amber); font-weight: 700; letter-spacing: .08em; }
   .h1 { margin: 0; font-weight: 400; }
+  .h1-name {
+    display: block;
+    font-family: var(--disp);
+    font-size: clamp(54px, 7.6vw, 92px);
+    line-height: .96;
+    letter-spacing: .03em;
+    color: var(--ink);
+  }
+  html[lang="zh-CN"] .h1-name {
+    font-family: var(--cjk);
+    font-size: clamp(32px, 4.2vw, 52px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: .04em;
+  }
+  .aw:not(.led-ready) .led-wrap { display: none; }
+  .aw.led-ready .h1-name {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
   .led-wrap { max-width: 680px; }
   .led-wrap svg { display: block; width: 100%; height: auto; }
   .pal-crt .led-wrap svg { filter: drop-shadow(0 0 6px rgba(230, 233, 221, .2)); }
@@ -451,7 +471,7 @@ __JSON_LD__
           <span><span data-k="clr">CLEARANCE</span> <b>OWNER</b></span>
         </div>
         <h1 class="h1">
-          <span class="sr" data-k="h1Name">Andrew Wang · 王施元</span>
+          <span class="h1-name" data-k="h1Name">Andrew Wang · 王施元</span>
           <span class="led-wrap" aria-hidden="true"><svg id="ledName" role="presentation"></svg></span>
         </h1>
         <div class="identity-row">
@@ -840,6 +860,7 @@ function drawLedName(isPaper) {
     frag.appendChild(r);
   }
   svg.appendChild(frag);
+  document.querySelector('.aw').classList.add('led-ready');
 }
 
 /* 665 PR classification square field */

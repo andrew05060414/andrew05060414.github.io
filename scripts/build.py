@@ -124,14 +124,9 @@ def build_json_ld(lang: str, page_title: str, meta_desc: str, canonical: str) ->
                 'name': 'Andrew Wang',
                 'alternateName': ['王施元', 'Shiyuan Wang', 'andrew05060414'],
                 'url': f'{BASE}/',
-                'image': f'{BASE}/assets/social-card.png',
                 'email': 'mailto:andrewwangmail@gmail.com',
                 'jobTitle': '卡内基梅隆大学 ECE 硕士研究生' if is_zh else 'MS ECE Student',
                 'description': meta_desc,
-                'homeLocation': {
-                    '@type': 'Place',
-                    'name': '匹兹堡' if is_zh else 'Pittsburgh',
-                },
                 'affiliation': {
                     '@type': 'CollegeOrUniversity',
                     'name': 'Carnegie Mellon University',
