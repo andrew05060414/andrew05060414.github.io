@@ -281,6 +281,13 @@ def build():
         encoding='utf-8',
     )
 
+    security_template = ROOT / 'templates' / 'security.html'
+    if security_template.exists():
+        sec_dir = OUT / 'security'
+        sec_dir.mkdir(exist_ok=True)
+        sec_html = security_template.read_text(encoding='utf-8').replace('__BASE_URL__', BASE)
+        (sec_dir / 'index.html').write_text(sec_html, encoding='utf-8')
+
     (OUT / '.nojekyll').write_text('', encoding='utf-8')
     (OUT / 'robots.txt').write_text(
         f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n',

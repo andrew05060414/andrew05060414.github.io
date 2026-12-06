@@ -188,6 +188,23 @@ def verify():
                            'I build the governance layer around AI coding agents', 'Provider proxy for Codex CLI &amp; Claude Code'):
                 assert marker in static_body, f'Missing static English marker: {marker}'
 
+    # Verify standalone /security/ page if rendered.
+    sec_page = OUT / 'security' / 'index.html'
+    assert sec_page.exists(), 'Missing dist/security/index.html'
+    sec_text = sec_page.read_text(encoding='utf-8')
+    assert '__BASE_URL__' not in sec_text, 'Unrendered placeholder in security/index.html'
+    sec_parsed = Page(sec_text)
+    assert len([x for x in sec_parsed.elements if x[0] == 'h1']) == 1, 'Expected one H1 on /security/'
+    sec_canonical = next(a['href'] for _, a in sec_parsed.elements if a.get('rel') == 'canonical')
+    assert sec_canonical == f'{BASE}/security/', f'Wrong canonical on /security/: {sec_canonical}'
+    for tag, a in sec_parsed.elements:
+        for key in ('href', 'src'):
+            value = a.get(key, '')
+            if not value:
+                continue
+            assert not any(repo in value for repo in private_links), 'Private repository linked on /security/'
+        assert not any(k.startswith('on') for k in a), 'Inline event handler on /security/'
+
     # Verify robots.txt and sitemap.xml.
     robots = (OUT / 'robots.txt').read_text(encoding='utf-8')
     assert robots == f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n', f'Unexpected robots.txt: {robots!r}'

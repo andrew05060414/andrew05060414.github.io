@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Defensive Security Research &amp; Systems Engineering — Andrew Wang</title>
+<meta name="theme-color" content="#0a0b09">
+<meta name="color-scheme" content="dark light">
+<meta name="author" content="Andrew Wang">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Independent defensive security research, AI agent trust-boundary engineering, and responsible disclosure practices by Andrew Wang (MS ECE, Carnegie Mellon University).">
+<link rel="canonical" href="__BASE_URL__/security/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andrew Wang · 王施元">
+<meta property="og:title" content="Defensive Security Research &amp; Systems Engineering — Andrew Wang">
+<meta property="og:description" content="Independent defensive security research, AI agent trust-boundary engineering, and responsible disclosure practices by Andrew Wang (MS ECE, Carnegie Mellon University).">
+<meta property="og:url" content="__BASE_URL__/security/">
+<meta property="og:image" content="__BASE_URL__/assets/social-card.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/assets/jetbrains-mono-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'VT323';
+    src: url('/assets/vt323-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  .sec-wrap {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 28px 64px;
+    box-sizing: border-box;
+  }
+  .sec-kicker {
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+  .sec-h1 {
+    font-family: 'VT323', monospace;
+    font-size: clamp(40px, 5vw, 58px);
+    line-height: 1.02;
+    font-weight: 400;
+    margin: 0 0 14px;
+  }
+  .sec-lead {
+    color: var(--soft);
+    margin: 0 0 28px;
+    max-width: 740px;
+  }
+  .sec-h2 {
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 12px;
+  }
+  .sec-card {
+    border: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 22px 24px;
+    margin-top: 22px;
+  }
+  .sec-card h3 {
+    font-family: 'VT323', monospace;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 400;
+    margin: 0 0 8px;
+  }
+  .sec-card p {
+    margin: 0 0 10px;
+    font-size: 14px;
+  }
+  .sec-card p:last-child {
+    margin-bottom: 0;
+  }
+  .sec-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+  .sec-list li {
+    margin-bottom: 8px;
+  }
+  .sec-list li:last-child {
+    margin-bottom: 0;
+  }
+  .sec-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 12.5px;
+    color: var(--soft);
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    margin-top: 28px;
+  }
+</style>
+</head>
+<body class="aw">
+  <header class="top">
+    <a class="brand" href="/">ANDREW WANG · 王施元</a>
+    <div class="mid">
+      <span>SECURITY RESEARCH &amp; ENGINEERING</span>
+    </div>
+    <nav class="lgs" aria-label="Navigation">
+      <a class="lg" style="display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none" href="/">HOME</a>
+      <a class="lg" style="display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none" href="https://www.linkedin.com/in/andrewwanglink/">LINKEDIN</a>
+    </nav>
+  </header>
+
+  <main class="sec-wrap">
+    <div class="sec-kicker">DEFENSIVE SECURITY · AI SYSTEMS · RESPONSIBLE USE</div>
+    <h1 class="sec-h1">Defensive Security Research &amp; Agent Engineering</h1>
+    <p class="sec-lead">
+      I am Andrew Wang (Shiyuan Wang / 王施元), an MS ECE graduate student at Carnegie Mellon University
+      (AI/ML Systems track; BS in Computer Science, UC Santa Barbara). Alongside graduate coursework and
+      AI infrastructure engineering, I conduct independent defensive security research focused on the
+      trust boundaries, authorization controls, and vulnerability hardening of AI coding agents and
+      self-hosted developer software.
+    </p>
+
+    <section class="sec-card" aria-labelledby="active-research">
+      <h2 class="sec-h2" id="active-research">01 · Active Defensive Security Research Scope</h2>
+      <ul class="sec-list">
+        <li>
+          <strong>Agentic Execution &amp; Tool-Boundary Security:</strong>
+          Evaluating privilege escalation paths, command-injection risks, sandbox isolation, and
+          least-privilege enforcement across multi-agent orchestration harnesses and MCP tool boundaries.
+        </li>
+        <li>
+          <strong>Indirect Prompt Injection &amp; Memory Isolation:</strong>
+          Studying how untrusted repository contents, external tool outputs, and persistent session memory
+          can steer autonomous coding agents, and designing deterministic boundary checks and sanitization controls.
+        </li>
+        <li>
+          <strong>Authorized Vulnerability Triage &amp; Patch Validation:</strong>
+          Conducting defensive static/dynamic code reviews, dependency audits, controlled local proof-of-concept
+          reproduction, root-cause verification, and automated security regression testing on owned or
+          explicitly authorized repositories.
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec-card" aria-labelledby="documented-work">
+      <h2 class="sec-h2" id="documented-work">02 · Documented Security &amp; Governance Engineering</h2>
+
+      <h3>Antiochus — Authorization Boundaries, Commit-Bound Verdicts &amp; Merge Gates</h3>
+      <p>
+        A private delivery control plane exercised across a dated 2026-10-28 snapshot of 665 real pull
+        requests (185 auto, 221 ai-review, 203 look-after, 43 look-before, 13 owner). Task intake and
+        dispatch are separated from merge authorization; review verdicts bind to an exact commit hash
+        so newer code invalidates stale approvals (which caught an invalid verdict on PX-460/461).
+        After investigating a real repository-split leak where deleted documents remained readable on
+        public branches, I added an automated publication privacy-scan gate verified in CI before deploy.
+      </p>
+
+      <h3 style="margin-top:20px">Chronicle — Outbound Credential &amp; Secret Redaction</h3>
+      <p>
+        A private command-line front door over coding-agent session archives. Because raw transcripts and
+        tool logs can contain tokens or local paths that should not leave the machine, Chronicle wraps
+        plain-text, JSON, and JSONL outputs in an outbound redaction layer covered by automated
+        synthetic-secret stripping tests while preserving caller arguments and backend exit codes.
+      </p>
+
+      <h3 style="margin-top:20px">Selected Public Upstream Contributions</h3>
+      <ul class="sec-list">
+        <li>
+          <a href="https://github.com/kenn-io/agentsview/pull/2439">kenn-io/agentsview#2439</a> &amp;
+          <a href="https://github.com/kenn-io/agentsview/pull/2069">kenn-io/agentsview#2069</a> —
+          Merged session parser and sync reliability fixes (10 commits landed upstream as of 2026-10-28).
+        </li>
+        <li>
+          <a href="https://github.com/wess09/AzurPilot/pull/803">wess09/AzurPilot#803</a> —
+          Merged fix removing unintended stdout side effects in configuration I/O.
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec-card" aria-labelledby="responsible-use">
+      <h2 class="sec-h2" id="responsible-use">03 · Authorization, Operational Security &amp; Disclosure Policy</h2>
+      <ul class="sec-list">
+        <li>
+          <strong>Authorized Scope Only:</strong> All vulnerability testing, reproduction, and hardening
+          exercises are strictly restricted to systems, repositories, and isolated local environments that
+          I own or have explicit authorization to evaluate.
+        </li>
+        <li>
+          <strong>Coordinated Disclosure:</strong> Any security issue identified in third-party open-source
+          software during authorized defensive review is reported privately through official maintainer
+          security advisories before any public writeup.
+        </li>
+        <li>
+          <strong>Account &amp; Credential Hygiene:</strong> Security-verification accounts are strictly
+          single-user, protected by hardware FIDO2 phishing-resistant MFA, never shared across users or
+          third-party pools, and operated in compliance with provider safety monitoring and retention rules.
+        </li>
+      </ul>
+    </section>
+
+    <footer class="sec-meta">
+      <span>Contact: <a href="mailto:andrewwangmail@gmail.com">andrewwangmail@gmail.com</a></span>
+      <span>Main Portfolio: <a href="/">awang.uk</a></span>
+      <span>LinkedIn: <a href="https://www.linkedin.com/in/andrewwanglink/">linkedin.com/in/andrewwanglink</a></span>
+      <span>Last updated: 2026-12-06</span>
+    </footer>
+  </main>
+</body>
+</html>
