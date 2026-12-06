@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Defensive Security Research &amp; Systems Engineering — Andrew Wang</title>
+<title>Security Engineering &amp; Disclosure — Andrew Wang</title>
 <meta name="theme-color" content="#0a0b09">
 <meta name="color-scheme" content="dark light">
 <meta name="author" content="Andrew Wang">
 <meta name="robots" content="index,follow">
-<meta name="description" content="Independent defensive security research, AI agent trust-boundary engineering, and responsible disclosure practices by Andrew Wang (MS ECE, Carnegie Mellon University).">
+<meta name="description" content="Security engineering notes, publication privacy gates, outbound secret redaction, and coordinated disclosure policy by Andrew Wang (MS ECE, Carnegie Mellon University).">
 <link rel="canonical" href="__BASE_URL__/security/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Andrew Wang · 王施元">
-<meta property="og:title" content="Defensive Security Research &amp; Systems Engineering — Andrew Wang">
-<meta property="og:description" content="Independent defensive security research, AI agent trust-boundary engineering, and responsible disclosure practices by Andrew Wang (MS ECE, Carnegie Mellon University).">
+<meta property="og:title" content="Security Engineering &amp; Disclosure — Andrew Wang">
+<meta property="og:description" content="Security engineering notes, publication privacy gates, outbound secret redaction, and coordinated disclosure policy by Andrew Wang (MS ECE, Carnegie Mellon University).">
 <meta property="og:url" content="__BASE_URL__/security/">
 <meta property="og:image" content="__BASE_URL__/assets/social-card.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -114,7 +114,7 @@
   <header class="top">
     <a class="brand" href="/">ANDREW WANG · 王施元</a>
     <div class="mid">
-      <span>SECURITY RESEARCH &amp; ENGINEERING</span>
+      <span>SECURITY ENGINEERING &amp; DISCLOSURE</span>
     </div>
     <nav class="lgs" aria-label="Navigation">
       <a class="lg" style="display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none" href="/">HOME</a>
@@ -123,57 +123,49 @@
   </header>
 
   <main class="sec-wrap">
-    <div class="sec-kicker">DEFENSIVE SECURITY · AI SYSTEMS · RESPONSIBLE USE</div>
-    <h1 class="sec-h1">Defensive Security Research &amp; Agent Engineering</h1>
+    <div class="sec-kicker">SECURITY ENGINEERING · AI AGENT SYSTEMS · DISCLOSURE</div>
+    <h1 class="sec-h1">Security Engineering &amp; Disclosure</h1>
     <p class="sec-lead">
-      I am Andrew Wang (Shiyuan Wang / 王施元), an MS ECE graduate student at Carnegie Mellon University
-      (AI/ML Systems track; BS in Computer Science, UC Santa Barbara). Alongside graduate coursework and
-      AI infrastructure engineering, I conduct independent defensive security research focused on the
-      trust boundaries, authorization controls, and vulnerability hardening of AI coding agents and
-      self-hosted developer software.
+      I am Andrew Wang (Shiyuan Wang / 王施元), an MS ECE student at Carnegie Mellon University
+      (AI/ML Systems track, expected Dec 2027; BS in Computer Science, UC Santa Barbara). This page
+      documents the security controls I have built into my own AI coding-agent infrastructure, the
+      incidents that motivated them, and my disclosure policy.
     </p>
 
-    <section class="sec-card" aria-labelledby="active-research">
-      <h2 class="sec-h2" id="active-research">01 · Active Defensive Security Research Scope</h2>
-      <ul class="sec-list">
-        <li>
-          <strong>Agentic Execution &amp; Tool-Boundary Security:</strong>
-          Evaluating privilege escalation paths, command-injection risks, sandbox isolation, and
-          least-privilege enforcement across multi-agent orchestration harnesses and MCP tool boundaries.
-        </li>
-        <li>
-          <strong>Indirect Prompt Injection &amp; Memory Isolation:</strong>
-          Studying how untrusted repository contents, external tool outputs, and persistent session memory
-          can steer autonomous coding agents, and designing deterministic boundary checks and sanitization controls.
-        </li>
-        <li>
-          <strong>Authorized Vulnerability Triage &amp; Patch Validation:</strong>
-          Conducting defensive static/dynamic code reviews, dependency audits, controlled local proof-of-concept
-          reproduction, root-cause verification, and automated security regression testing on owned or
-          explicitly authorized repositories.
-        </li>
-      </ul>
+    <section class="sec-card" aria-labelledby="incident-gate">
+      <h2 class="sec-h2" id="incident-gate">01 · Incident to Control: Branch Leak &amp; CI Privacy Gate</h2>
+      <h3>What happened &amp; what changed</h3>
+      <p>
+        During a repository split, deleted internal documents remained readable across two public
+        branches. Rather than relying on manual pre-push checks, I added an automated publication
+        privacy-scan gate that runs in CI before deployment on every rendered artifact.
+      </p>
+      <p>
+        The check scans source content, templates, and built artifacts for local filesystem paths,
+        private network addresses, credential token patterns, private keys, and links to private
+        repositories, blocking deployment on any match (enforced in this site's CI verification
+        workflow before GitHub Pages upload).
+      </p>
     </section>
 
-    <section class="sec-card" aria-labelledby="documented-work">
-      <h2 class="sec-h2" id="documented-work">02 · Documented Security &amp; Governance Engineering</h2>
+    <section class="sec-card" aria-labelledby="documented-controls">
+      <h2 class="sec-h2" id="documented-controls">02 · Documented Controls in My Agent Infrastructure</h2>
 
-      <h3>Antiochus — Authorization Boundaries, Commit-Bound Verdicts &amp; Merge Gates</h3>
+      <h3>Antiochus — Commit-Bound Review Integrity &amp; Risk-Tiered Gates</h3>
       <p>
         A private delivery control plane exercised across a dated 2026-10-28 snapshot of 665 real pull
-        requests (185 auto, 221 ai-review, 203 look-after, 43 look-before, 13 owner). Task intake and
-        dispatch are separated from merge authorization; review verdicts bind to an exact commit hash
-        so newer code invalidates stale approvals (which caught an invalid verdict on PX-460/461).
-        After investigating a real repository-split leak where deleted documents remained readable on
-        public branches, I added an automated publication privacy-scan gate verified in CI before deploy.
+        requests on my repositories (185 auto, 221 ai-review, 203 look-after, 43 look-before, 13 owner).
+        Task intake and dispatch are separated from merge authorization, and review verdicts bind to
+        an exact commit SHA so any subsequent push invalidates stale approvals (which caught an
+        invalid approval bound to the wrong commit on PX-460/461).
       </p>
 
       <h3 style="margin-top:20px">Chronicle — Outbound Credential &amp; Secret Redaction</h3>
       <p>
-        A private command-line front door over coding-agent session archives. Because raw transcripts and
-        tool logs can contain tokens or local paths that should not leave the machine, Chronicle wraps
-        plain-text, JSON, and JSONL outputs in an outbound redaction layer covered by automated
-        synthetic-secret stripping tests while preserving caller arguments and backend exit codes.
+        A private single-file CLI front door over coding-agent session archives. Because raw transcripts
+        and tool outputs can contain secrets that should not leave the machine, Chronicle wraps
+        plain-text, JSON, and JSONL outputs in an outbound redaction layer tested against synthetic
+        secrets while preserving backend exit status.
       </p>
 
       <h3 style="margin-top:20px">Selected Public Upstream Contributions</h3>
@@ -188,25 +180,31 @@
           Merged fix removing unintended stdout side effects in configuration I/O.
         </li>
       </ul>
+
+      <h3 style="margin-top:20px">Current Defensive Focus</h3>
+      <p>
+        Testing whether permission-gate bypasses, command-injection paths, or indirect prompt-injection
+        inputs are genuinely exploitable in my own agent tooling using minimal local reproduction tests,
+        and verifying that patches close those paths without regression.
+      </p>
     </section>
 
-    <section class="sec-card" aria-labelledby="responsible-use">
-      <h2 class="sec-h2" id="responsible-use">03 · Authorization, Operational Security &amp; Disclosure Policy</h2>
+    <section class="sec-card" aria-labelledby="disclosure-policy">
+      <h2 class="sec-h2" id="disclosure-policy">03 · Scope &amp; Coordinated Disclosure Policy</h2>
       <ul class="sec-list">
         <li>
-          <strong>Authorized Scope Only:</strong> All vulnerability testing, reproduction, and hardening
-          exercises are strictly restricted to systems, repositories, and isolated local environments that
-          I own or have explicit authorization to evaluate.
+          <strong>Owned or Authorized Systems Only:</strong> Security testing and local reproduction
+          exercises are limited to repositories and isolated local environments that I own or have
+          explicit authorization to evaluate.
         </li>
         <li>
-          <strong>Coordinated Disclosure:</strong> Any security issue identified in third-party open-source
-          software during authorized defensive review is reported privately through official maintainer
-          security advisories before any public writeup.
+          <strong>Coordinated Disclosure:</strong> If I encounter a security issue in an upstream
+          open-source project I use, I report it privately through the project's official security
+          advisory channel before any public discussion.
         </li>
         <li>
-          <strong>Account &amp; Credential Hygiene:</strong> Security-verification accounts are strictly
-          single-user, protected by hardware FIDO2 phishing-resistant MFA, never shared across users or
-          third-party pools, and operated in compliance with provider safety monitoring and retention rules.
+          <strong>Contact:</strong> Security questions or disclosure coordination can reach me at
+          <a href="mailto:andrewwangmail@gmail.com">andrewwangmail@gmail.com</a>.
         </li>
       </ul>
     </section>
