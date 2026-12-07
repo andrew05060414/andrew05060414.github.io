@@ -168,6 +168,17 @@
         secrets while preserving backend exit status.
       </p>
 
+      <h3 style="margin-top:20px">Public Reproducible Harness — agent-boundary-eval</h3>
+      <p>
+        I extracted the core defensive checks into a minimal, standalone open-source test suite with
+        CI and sanitized evaluation reports:
+        <a href="https://github.com/andrew05060414/agent-boundary-eval">andrew05060414/agent-boundary-eval</a>.
+        It covers outbound secret redaction (including JSON unicode-escape bypasses), commit-bound
+        merge verdict integrity, workspace path confinement (including sibling prefix collisions),
+        shell metacharacter injection, and indirect prompt-injection scanning (12 regression tests,
+        zero external runtime dependencies).
+      </p>
+
       <h3 style="margin-top:20px">Selected Public Upstream Contributions</h3>
       <ul class="sec-list">
         <li>
