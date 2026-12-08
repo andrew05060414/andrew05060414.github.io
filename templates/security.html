@@ -173,10 +173,11 @@
         I extracted the core defensive checks into a minimal, standalone open-source test suite with
         CI and sanitized evaluation reports:
         <a href="https://github.com/andrew05060414/agent-boundary-eval">andrew05060414/agent-boundary-eval</a>.
-        It covers outbound secret redaction (including JSON unicode-escape bypasses), commit-bound
-        merge verdict integrity, workspace path confinement (including sibling prefix collisions),
-        shell metacharacter injection, and indirect prompt-injection scanning (12 regression tests,
-        zero external runtime dependencies).
+        It covers outbound secret redaction (including JSON/percent-escape bypasses and truncated
+        PEM private-key lines), commit-bound merge verdict integrity (strict boolean CI/privacy
+        checks), workspace path confinement (sibling prefix collisions, symlinks, Windows reserved
+        device names), git/argv option injection, and indirect prompt-injection scanning (81
+        regression tests, zero external runtime dependencies).
       </p>
 
       <h3 style="margin-top:20px">Selected Public Upstream Contributions</h3>
